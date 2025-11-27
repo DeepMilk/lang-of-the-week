@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Língua da semana</title>
+    <style>
+        :root {
+            --bg-light: #fdf6f6;
+            --text-light: #333;
+            --highlight-light: #aad4c1;
+
+            --bg-dark: #1e1e1e;
+            --text-dark: #eee;
+            --highlight-dark: #557c9f;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: var(--bg-dark);
+                color: var(--text-dark);
+            }
+        }
+
+        .week-info {
+            font-size: 1rem;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .week-type {
+            font-size: 3rem;
+            font-weight: bold;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            background-color: var(--highlight-light);
+            color: var(--text-light);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .week-type {
+                background-color: var(--highlight-dark);
+                color: var(--text-dark);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="week-info" id="week-info">...</div>
+    <div class="week-type" id="week-type">...</div>
+
+    <script>
+        function getWeekNumber(date) {
+            const target = new Date(date.valueOf());
+            const dayNr = (date.getDay() + 6) % 7;
+            target.setDate(target.getDate() - dayNr + 3);
+            const firstThursday = new Date(target.getFullYear(), 0, 4);
+            const weekNumber = 1 + Math.round(
+                ((target - firstThursday) / 86400000 - 3 + ((firstThursday.getDay() + 6) % 7)) / 7
+            );
+            return weekNumber;
+        }
+
+        const today = new Date();
+        const weekNum = getWeekNumber(today);
+        const isEven = weekNum % 2 === 0;
+
+        document.getElementById("week-info").textContent = `Temos a semana ${weekNum}`;
+        document.getElementById("week-type").textContent = isEven ? "Português" : "Brasileiro";
+    </script>
+</body>
+
+</html>
